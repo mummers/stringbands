@@ -194,3 +194,22 @@ a:hover {
 	--bs-btn-active-bg: #6c757d;
 	--bs-btn-active-border-color: #6c757d;
 }
+
+/* video pages: space between video and results heading on mobile */
+@media (max-width: 767.98px) {
+	.main-table-video {
+		padding-top: 1.5rem;
+	}
+}
+
+/* dark mode: highlighted (current video) row */
+[data-bs-theme="dark"] .table-info {
+	--bs-table-color: #fff;
+	--bs-table-bg: #055160;
+	--bs-table-border-color: #087990;
+	--bs-table-striped-bg: #0b5a69;
+	--bs-table-hover-bg: #10616f;
+}
+[data-bs-theme="dark"] .table-info a {
+	color: #9eeaf9;
+}
