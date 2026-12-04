@@ -97,7 +97,7 @@ function loadRandomVideo(sql){
 					year = randomVid.cellsArray[0];
 					band = randomVid.cellsArray[2];
 					videoID = randomVid.cellsArray[3].split("?")[0];
-					message = '<iframe referrerpolicy="strict-origin-when-cross-origin" src="' + videoID + '" allowfullscreen></iframe>';
+					message = '<iframe referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" loading="eager" src="' + videoID + '" allowfullscreen></iframe>';
 					document.getElementById("themes").innerHTML = message;
 					document.getElementById("themes").style.visibility = "visible";
 					document.getElementById("searchTerm").innerHTML = "Random Mum Tape: " + year + " " + band + " String Band";
