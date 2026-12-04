@@ -96,7 +96,7 @@ function loadRandomVideo(sql){
 					randomVid = chance.pickone(response.rows.slice(1));
 					year = randomVid.cellsArray[0];
 					band = randomVid.cellsArray[2];
-					videoID = randomVid.cellsArray[3];
+					videoID = randomVid.cellsArray[3].split("?")[0];
 					message = '<iframe referrerpolicy="strict-origin-when-cross-origin" src="' + videoID + '" allowfullscreen></iframe>';
 					document.getElementById("themes").innerHTML = message;
 					document.getElementById("themes").style.visibility = "visible";

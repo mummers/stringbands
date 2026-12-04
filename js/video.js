@@ -165,7 +165,7 @@ function loadNotes() {
 }
 
 setTimeout(function() {
-  video = params['q'].split('+').join([separator = ' ']).trim();
+  video = params['q'].split('+').join([separator = ' ']).trim().split("?")[0];
   year = params['year'].split('+').join([separator = ' ']).trim();
   band = titleCase(params['band'].split('+').join([separator = ' ']).trim());
   message = '<iframe referrerpolicy="strict-origin-when-cross-origin" src="' + video + '" allowfullscreen></iframe>';
