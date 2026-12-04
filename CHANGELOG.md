@@ -2,6 +2,8 @@
 
 12/4/2026
 - Update to Bootstrap 5.3.9
+- Update to Font Awesome 7.3.1
+- Entire site now uses built in device mode (light or dark). Site remembers your preference.
 
 3/6/2026
 - Add relevant Page tite tags
