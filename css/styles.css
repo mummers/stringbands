@@ -213,3 +213,28 @@ a:hover {
 [data-bs-theme="dark"] .table-info a {
 	color: #9eeaf9;
 }
+
+/* display font (Poppins) for headings, brand and card headers */
+@font-face {
+	font-family: "Poppins";
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	src: url(vendor/poppins/poppins-latin-600-normal.woff2) format("woff2");
+}
+@font-face {
+	font-family: "Poppins";
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url(vendor/poppins/poppins-latin-700-normal.woff2) format("woff2");
+}
+h1, h2, h3, .navbar-brand, .card-header {
+	font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+h2 {
+	font-weight: 600;
+}
+.navbar-brand {
+	font-weight: 600;
+}
