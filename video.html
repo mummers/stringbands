@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="A searchable database of Mummers String Band Themes.">
     <meta name="author" content="Brian Hamburg and TJ Ferry">
     <title>String Band Database</title>
@@ -27,9 +27,11 @@
     <meta name="twitter:description" content="A searchable database of Mummers String Band Themes. Search year, string band, theme...">
     <meta name="twitter:image" content="http://mummers.github.io/stringbands/FSB1920_meta.png">
 
+    <script src="js/theme.js"></script>
+
     <link rel="stylesheet" href="css/vendor/bootstrap.min.css">
     <link href="css/styles.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="css/vendor/fontawesome/css/all.min.css">
     <link rel="stylesheet" href="css/vendor/sweetalert2.min.css">
 
   </head>
@@ -39,11 +41,11 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
       <div class="container">
         <a class="navbar-brand" href="./">String Band Database</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarResponsive">
-          <ul class="navbar-nav ml-auto">
+          <ul class="navbar-nav ms-auto">
             <li class="nav-item">
               <a class="nav-link" href="./">Home</a>
             </li>
@@ -57,10 +59,10 @@
               <a class="nav-link" href="mumtape.html">Random Mum Tape</a>
             </li>
             <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                 Quick Lists
               </a>
-              <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+              <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                 <a class="dropdown-item" href="index.html?p=firstBands">First Prize Bands</a>
                 <a class="dropdown-item" href="index.html?p=firstCaptains">First Prize Captains</a>
                 <a class="dropdown-item" href="index.html?p=secondBands">Second Prize Bands</a>
@@ -76,6 +78,9 @@
                 <a class="dropdown-item" href="achievement-winners.html">Lifetime Achievement Award Winners</a>
               </div>
             </li>
+            <li class="nav-item">
+              <button id="themeToggle" type="button" class="btn btn-link nav-link" title="Switch to dark mode" aria-label="Switch to dark mode"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+            </li>
           </ul>
         </div>
       </div>
@@ -85,12 +90,10 @@
     <div class="container">
 
       <form class="searchForm" id="searchForm" action="./" method="get">
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="input-group">
                   <input name="q" type="text" class="form-control form-control-lg" placeholder="Search year, string band, theme, arranger, costumer, choreographer...">
-                  <div class="input-group-append">
-                    <button class="btn btn-secondary btn-lg" type="submit"><i class="fa fa-search"></i></button>
-                  </div>
+                    <button class="btn btn-secondary btn-lg" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </div>
             </div>
       </form>
@@ -98,7 +101,7 @@
       <h2 class="my-4" id="searchTerm"></h2>
 
       <div class="row">
-        <div class="embed-responsive embed-responsive-16by9">
+        <div class="ratio ratio-16x9">
           <div id="video"></div>
         </div>
         <div id="main-table" class="col-md-8 main-table-video">
@@ -107,14 +110,14 @@
     <table id="bands" class="table tablesorter">
       <thead>
         <tr>
-          <th title="Sort results by year" class="year year-col">Year <i class="fa fa-sort fa-fw" aria-hidden="true"></i></th>
-          <th title="Sort results by band prize">Band<br>Prize <i class="fa fa-sort fa-fw" aria-hidden="true"></i></th>
-          <th title="Sort results by band name">Band <i class="fa fa-sort fa-fw" aria-hidden="true"></i></th>
-          <th title="Sort results by theme title">Theme Title <i class="fa fa-sort fa-fw" aria-hidden="true"></i></th>
-          <th title="Sort results by captain first name">Captain <i class="fa fa-sort fa-fw" aria-hidden="true"></i></th>
-          <th title="Sort results by captain prize">Captain<br>Prize <i class="fa fa-sort fa-fw" aria-hidden="true"></i></th>
-          <th title="Sort results by marching order">Marching<br>Order <i class="fa fa-sort fa-fw" aria-hidden="true"></i></th>
-          <th title="Sort results by band score">Band<br>Score <i class="fa fa-sort fa-fw" aria-hidden="true"></i></th>
+          <th title="Sort results by year" class="year year-col">Year <i class="fa-solid fa-sort" aria-hidden="true"></i></th>
+          <th title="Sort results by band prize">Band<br>Prize <i class="fa-solid fa-sort" aria-hidden="true"></i></th>
+          <th title="Sort results by band name">Band <i class="fa-solid fa-sort" aria-hidden="true"></i></th>
+          <th title="Sort results by theme title">Theme Title <i class="fa-solid fa-sort" aria-hidden="true"></i></th>
+          <th title="Sort results by captain first name">Captain <i class="fa-solid fa-sort" aria-hidden="true"></i></th>
+          <th title="Sort results by captain prize">Captain<br>Prize <i class="fa-solid fa-sort" aria-hidden="true"></i></th>
+          <th title="Sort results by marching order">Marching<br>Order <i class="fa-solid fa-sort" aria-hidden="true"></i></th>
+          <th title="Sort results by band score">Band<br>Score <i class="fa-solid fa-sort" aria-hidden="true"></i></th>
           <th></th>
           <th class="note">Note</th>
           <th class="note">Music Playing</th>
@@ -136,7 +139,7 @@
             <td class="band"><a href="index.html?q={{normalize cellsArray.[2]}}" title="Display all {{cellsArray.[2]}} results">{{cellsArray.[2]}}</a></td>
             <td>
               {{#if cellsArray.[8]}}
-                <a href="video.html?q={{cellsArray.[8]}}&year={{cellsArray.[0]}}&band={{normalize cellsArray.[2]}}" title="Watch {{cellsArray.[2]}}'s {{cellsArray.[0]}} video"><i class="fa fa-youtube-play"></i> {{cellsArray.[3]}}</a>
+                <a href="video.html?q={{cellsArray.[8]}}&year={{cellsArray.[0]}}&band={{normalize cellsArray.[2]}}" title="Watch {{cellsArray.[2]}}'s {{cellsArray.[0]}} video"><i class="fa-brands fa-youtube"></i> {{cellsArray.[3]}}</a>
               {{else}}
                 {{cellsArray.[3]}}
               {{/if}}
@@ -147,7 +150,7 @@
             <td class="total"><a title="Display {{cellsArray.[2]}}'s {{cellsArray.[0]}} scoring breakdown">{{cellsArray.[7]}}</a></td>
             <td class="sheet">
               {{#if cellsArray.[15]}}
-                <a href="{{cellsArray.[15]}}" title="Download {{cellsArray.[0]}} scoring breakdown PDF" target="_blank"><i class="fa fa-file-pdf-o"></i></a>
+                <a href="{{cellsArray.[15]}}" title="Download {{cellsArray.[0]}} scoring breakdown PDF" target="_blank"><i class="fa-regular fa-file-pdf"></i></a>
               {{/if}}
             </td>
             <td class="note">{{cellsArray.[9]}}</td>
@@ -223,7 +226,7 @@
           </div> <!-- date end -->
           <div class="card text-center" id="custards-card">
             <div class="card-header">
-              Custard's Last Stand Winner <a onclick="custardsAlert()" title="What's this?"><i class="fa fa-question-circle helper-alert fa-lg pull-right" aria-hidden="true"></i></a>
+              Custard's Last Stand Winner <a onclick="custardsAlert()" title="What's this?"><i class="fa-solid fa-circle-question helper-alert fa-lg float-end" aria-hidden="true"></i></a>
             </div>
             <div class="card-body">
               <ul id="custards">
@@ -231,7 +234,7 @@
                 {{#if num}}
                 <li>
                 {{#if cellsArray.[8]}}
-                  <a href="video.html?q={{cellsArray.[8]}}&year={{cellsArray.[0]}}&band={{normalize cellsArray.[2]}}" title="Watch {{cellsArray.[2]}}'s {{cellsArray.[0]}} video"><i class="fa fa-youtube-play"></i> {{cellsArray.[2]}} - {{cellsArray.[3]}}</a>
+                  <a href="video.html?q={{cellsArray.[8]}}&year={{cellsArray.[0]}}&band={{normalize cellsArray.[2]}}" title="Watch {{cellsArray.[2]}}'s {{cellsArray.[0]}} video"><i class="fa-brands fa-youtube"></i> {{cellsArray.[2]}} - {{cellsArray.[3]}}</a>
                 {{else}}
                   {{cellsArray.[2]}} - {{cellsArray.[3]}}
                 {{/if}}
@@ -242,7 +245,7 @@
           </div> <!-- custard's end -->
           <div class="card text-center" id="lifetime-card">
             <div class="card-header">
-              Lifetime Achievement Award Winner <a onclick="lifetimeAlert()" title="What's this?"><i class="fa fa-question-circle helper-alert fa-lg pull-right" aria-hidden="true"></i></a>
+              Lifetime Achievement Award Winner <a onclick="lifetimeAlert()" title="What's this?"><i class="fa-solid fa-circle-question helper-alert fa-lg float-end" aria-hidden="true"></i></a>
             </div>
             <div class="card-body">
               <ul id="lifetime">
@@ -255,7 +258,7 @@
           </div> <!-- lifetime end -->
           <div class="card text-center" id="viewers-card">
             <div class="card-header">
-              Viewer's Choice Award Winner <a onclick="viewersAlert()" title="What's this?"><i class="fa fa-question-circle helper-alert fa-lg pull-right" aria-hidden="true"></i></a>
+              Viewer's Choice Award Winner <a onclick="viewersAlert()" title="What's this?"><i class="fa-solid fa-circle-question helper-alert fa-lg float-end" aria-hidden="true"></i></a>
             </div>
             <div class="card-body">
               <ul id="viewers">
@@ -263,7 +266,7 @@
                 {{#if num}}
                 <li>
                 {{#if cellsArray.[8]}}
-                  <a href="video.html?q={{cellsArray.[8]}}&year={{cellsArray.[0]}}&band={{normalize cellsArray.[2]}}" title="Watch {{cellsArray.[2]}}'s {{cellsArray.[0]}} video"><i class="fa fa-youtube-play"></i> {{cellsArray.[2]}} - {{cellsArray.[3]}}</a>
+                  <a href="video.html?q={{cellsArray.[8]}}&year={{cellsArray.[0]}}&band={{normalize cellsArray.[2]}}" title="Watch {{cellsArray.[2]}}'s {{cellsArray.[0]}} video"><i class="fa-brands fa-youtube"></i> {{cellsArray.[2]}} - {{cellsArray.[3]}}</a>
                 {{else}}
                   {{cellsArray.[2]}} - {{cellsArray.[3]}}
                 {{/if}}

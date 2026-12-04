@@ -1,5 +1,8 @@
 # Changelog
 
+12/4/2026
+- Update to Bootstrap 5.3.9
+
 3/6/2026
 - Add relevant Page tite tags
 

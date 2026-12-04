@@ -89,7 +89,7 @@ function loadRandomVideo(sql){
 					document.getElementsByClassName('sidebar')[0].style.display = 'none';
 					document.getElementById("themes").style.display = 'none';
 					document.getElementById("bands").style.display = 'none';
-					document.getElementsByClassName('embed-responsive')[0].style.display = 'none';
+					document.getElementsByClassName("ratio")[0].style.display = 'none';
 					$("#video-filters").toggle();
 				}
 				else{
@@ -97,7 +97,7 @@ function loadRandomVideo(sql){
 					year = randomVid.cellsArray[0];
 					band = randomVid.cellsArray[2];
 					videoID = randomVid.cellsArray[3];
-					message = '<iframe class="embed-responsive-item" src="' + videoID + '" allowfullscreen></iframe>';
+					message = '<iframe referrerpolicy="strict-origin-when-cross-origin" src="' + videoID + '" allowfullscreen></iframe>';
 					document.getElementById("themes").innerHTML = message;
 					document.getElementById("themes").style.visibility = "visible";
 					document.getElementById("searchTerm").innerHTML = "Random Mum Tape: " + year + " " + band + " String Band";
