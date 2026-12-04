@@ -184,3 +184,13 @@ a:hover {
 [data-bs-theme="dark"] .swal2-shown {
 	background-color: rgba(0, 0, 0, .7);
 }
+
+/* dark mode: keep dark buttons visible */
+[data-bs-theme="dark"] .btn-dark {
+	--bs-btn-bg: #495057;
+	--bs-btn-border-color: #495057;
+	--bs-btn-hover-bg: #5c636a;
+	--bs-btn-hover-border-color: #5c636a;
+	--bs-btn-active-bg: #6c757d;
+	--bs-btn-active-border-color: #6c757d;
+}
