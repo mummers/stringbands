@@ -36,7 +36,7 @@ a:hover {
 	font-weight: bold;
 }
 .card-header i {
-	padding-top: 5px;
+	line-height: 1.2; /* fa-lg is 1.25em, so this matches the header text line and centers the icon */
 }
 .card-body ul {
 	padding-left: 0;
