@@ -1,5 +1,8 @@
 # Changelog
 
+12/25/2025
+- Change default "searchTerm" to 2027.
+
 12/4/2026
 - Update to Bootstrap 5.3.9
 - Update to Font Awesome 7.3.1
